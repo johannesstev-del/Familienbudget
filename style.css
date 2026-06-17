@@ -1,0 +1,60 @@
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 20px; background: #f4f6f9; color: #333; }
+.card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; }
+.mini-card { padding: 15px 20px; margin-bottom: 0; border-left: 5px solid #ccc; }
+.mini-card small { text-transform: uppercase; font-weight: bold; color: #7f8c8d; font-size: 11px; letter-spacing: 0.5px; }
+.mini-card h2 { margin: 5px 0 0 0; font-size: 24px; }
+.einnahmen-bg { border-left-color: #2ecc71; background: #ebfcf2; color: #1e7e34;}
+.ausgaben-bg { border-left-color: #e74c3c; background: #fdf2f2; color: #bd2130;}
+.saldo-bg { border-left-color: #3498db; background: #edf7fe; color: #117a8b;}
+.main-dashboard { margin-top: 15px; }
+
+.flex-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 30px; }
+.dashboard-info { flex: 1; min-width: 280px; }
+.chart-container { flex: 0 0 320px; display: flex; justify-content: center; align-items: center; margin: 0 auto; }
+
+.kategorie-liste { display: flex; flex-direction: column; gap: 8px; margin-top: 15px; }
+.kategorie-balken-row { display: flex; flex-direction: column; gap: 3px; }
+.kat-label-info { display: flex; justify-content: space-between; font-size: 11px; color: #555; }
+.balken-hintergrund { width: 100%; height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden; }
+.balken-fuehlung { height: 100%; background: #34495e; border-radius: 3px; transition: width 0.4s ease; }
+
+.zukuenftig, .zukuenftig-ausgegraut { opacity: 0.45; filter: grayscale(40%); }
+input, select, textarea { width: 100%; padding: 11px; margin-top: 8px; margin-bottom: 15px; border: 1px solid #ced4da; border-radius: 6px; box-sizing: border-box; font-family: inherit; font-size: 14px; }
+
+.inline-add { display: flex; gap: 10px; margin-top: 8px; }
+.inline-add input { margin-bottom: 0; flex: 1; }
+.inline-add button { margin-top: 0; padding: 11px 15px; }
+
+button { width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; transition: background 0.2s; }
+button:hover { background: #2980b9; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
+.tabs button { flex: 1; min-width: 110px; background: #cbd5e1; color: #475569; white-space: nowrap; padding: 10px; }
+.tabs button:focus, .tabs button:hover { background: #34495e; color: white; }
+
+li { margin-bottom: 10px; padding: 12px; background: #f8fafc; border-left: 4px solid #3498db; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
+#einnahmenListe li { border-left-color: #2ecc71; }
+#detailsListe li { border-left-color: #34495e; }
+
+/* NEUES STYLING FÜR DIE FIXKOSTEN LISTE (GRAU vs. FETT) */
+.fix-abgebucht { opacity: 0.55; border-left-color: #cbd5e1 !important; }
+.fix-abgebucht strong { color: #64748b; font-weight: normal; }
+.fix-kommend { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left-width: 5px !important; border-left-color: #e74c3c !important; }
+.fix-kommend strong { font-size: 15px; color: #1e293b; font-weight: 900; }
+
+.action-buttons { display: flex; gap: 5px; }
+.edit-btn { border: none; background: transparent; cursor: pointer; font-size: 16px; padding: 5px; width: auto; color: #f39c12; }
+.edit-btn:hover { transform: scale(1.2); }
+.delete-btn { border: none; background: transparent; cursor: pointer; font-size: 16px; padding: 5px; width: auto; }
+.delete-btn:hover { transform: scale(1.2); }
+small { color: #64748b; }
+
+.fixkosten-radar { margin-top: 15px; margin-bottom: 20px; }
+.radar-text { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
+.radar-bar-bg { width: 100%; height: 14px; background: #e2e8f0; border-radius: 7px; overflow: hidden; display: flex; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); }
+.radar-bar-fill { height: 100%; background: #e74c3c; transition: width 0.4s ease; }
+
+.chart-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 20px; padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; width: 100%; max-width: 320px; }
+.legend-item { display: flex; align-items: center; font-size: 12px; font-weight: bold; color: #475569; }
+.legend-color { width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; display: inline-block; }

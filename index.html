@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Familienbudget</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>💰 Familienbudget</h1>
+
+<div class="tabs">
+    <button onclick="showTab('dashboard')">Dashboard</button>
+    <button onclick="showTab('einnahmen')">Einnahmen</button>
+    <button onclick="showTab('ausgaben')">Ausgaben</button>
+    <button onclick="showTab('fixkosten-verwaltung')">⚙️ Fixkosten</button>
+    <button onclick="showTab('fixkosten-details')">📋 Details</button>
+</div>
+
+<div id="dashboard" class="tab-content">
+    <div class="dashboard-grid">
+        <div class="card mini-card einnahmen-bg"><small>Gesamteinnahmen</small><h2 id="einnahmenSumme">0,00 €</h2></div>
+        <div class="card mini-card ausgaben-bg"><small>Gesamtausgaben</small><h2 id="summe">0,00 €</h2></div>
+        <div class="card mini-card saldo-bg"><small>Verfügbares Saldo</small><h2 id="saldo">0,00 €</h2></div>
+    </div>
+    
+    <div class="card flex-container main-dashboard">
+        <div class="dashboard-info">
+            <h2>Monatsauswahl</h2>
+            <input type="month" id="monatsFilter" onchange="anzeigen()">
+            
+            <hr>
+            <h3>📆 Fixkosten-Radar (Fälligkeiten)</h3>
+            <div class="fixkosten-radar">
+                <div class="radar-text">
+                    <span id="fixAbgebuchtText" style="color: #e74c3c; font-weight: bold;">0,00 € abgebucht</span>
+                    <span id="fixAusstehendText" style="color: #94a3b8; font-weight: bold;">0,00 € kommend</span>
+                </div>
+                <div class="radar-bar-bg">
+                    <div id="radarBarFill" class="radar-bar-fill"></div>
+                </div>
+            </div>
+            
+            <hr>
+            <h3>📊 Aufteilung nach Kategorien</h3>
+            <div id="kategorieVerteilung" class="kategorie-liste"></div>
+        </div>
+        
+        <div style="display: flex; flex-direction: column; align-items: center;">
+            <div class="chart-container" id="budgetChartContainer"></div>
+            <div class="chart-legend">
+                <div class="legend-item"><span class="legend-color" style="background: #e74c3c;"></span> Abgebucht</div>
+                <div class="legend-item"><span class="legend-color" style="background: #94a3b8;"></span> Kommend</div>
+                <div class="legend-item"><span class="legend-color" style="background: #3498db;"></span> Optional</div>
+                <div class="legend-item"><span class="legend-color" style="background: #2ecc71;"></span> Rest</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="einnahmen" class="tab-content" style="display:none">
+    <div class="card">
+        <h2>Neue Einnahme</h2>
+        <input id="einnahmeBeschreibung" type="text" placeholder="Beschreibung">
+        <input id="einnahmeBetrag" type="number" step="0.01" placeholder="Betrag">
+        <input id="einnahmeDatum" type="date">
+        <select id="einnahmeKonto"><option>Gemeinschaftskonto</option></select>
+        <button id="btnEinnahmeSpeichern" onclick="einnahmeSpeichern()">Speichern</button>
+    </div>
+    <div class="card"><h2>Einnahmen im ausgewählten Monat</h2><ul id="einnahmenListe"></ul></div>
+</div>
+
+<div id="ausgaben" class="tab-content" style="display:none">
+    <div class="card">
+        <h2>Neue Ausgabe</h2>
+        <input id="beschreibung" type="text" placeholder="Beschreibung">
+        <input id="betrag" type="text" placeholder="Beträge mit Leerzeichen trennen (z.B. 45,20 12,50)">
+        <input id="datum" type="date">
+        <select id="kategorie">
+            <option>Lebensmittel</option><option>Amazon/Paypal</option><option>Kleidung</option>
+            <option>Drogerie</option><option>Baumarkt/Hund</option><option>Auto</option>
+            <option>Haushalt</option><option>Umbuchungen/Bargeld</option>
+        </select>
+        <select id="konto"><option>Gemeinschaftskonto</option></select>
+        <button id="btnAusgabeSpeichern" onclick="ausgabeSpeichern()">Speichern</button>
+    </div>
+    <div class="card"><h2>Buchungen im ausgewählten Monat</h2><ul id="liste"></ul></div>
+</div>
+
+<div id="fixkosten-verwaltung" class="tab-content" style="display:none">
+    <div class="card">
+        <h2>Neuer Fixkosten-Posten</h2>
+        <p><small>Trage hier alle deine festen Ausgaben ein. Das Dashboard berechnet anhand des Abbuchungstages automatisch, ob das Geld schon weg ist.</small></p>
+        
+        <input id="fixBeschreibung" type="text" placeholder="z.B. Hauskredit 1">
+        <input id="fixTag" type="number" min="1" max="31" placeholder="Abbuchungstag (1 bis 31)">
+        <input id="fixBetrag" type="number" step="0.01" placeholder="Betrag (z.B. 95.00)">
+        
+        <label style="margin-top: 10px; display: block; font-size: 13px;">Kategorie auswählen:</label>
+        <select id="fixKategorieSelect"></select>
+        
+        <button id="btnFixkostenSpeichern" onclick="fixkostenVorlageSpeichern()" style="margin-top: 10px;">Fixkosten speichern</button>
+        
+        <hr style="margin: 20px 0; border: 0; border-top: 1px dashed #ccc;">
+        
+        <label style="font-size: 13px;">Fehlt eine Kategorie? Hier neu anlegen:</label>
+        <div class="inline-add">
+            <input id="neueKategorieInput" type="text" placeholder="Neue Kategorie Name">
+            <button onclick="neueKategorieHinzufuegen()" style="width: auto; background: #34495e;">Hinzufügen</button>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h2>Deine gespeicherten Fixkosten</h2>
+        <ul id="fixkostenListe"></ul>
+    </div>
+</div>
+
+<div id="fixkosten-details" class="tab-content" style="display:none">
+    <div class="card">
+        <h2>Zusammensetzung der Gesamtbeträge</h2>
+        <select id="detailFixkostenSelect"></select>
+        <textarea id="detailNotiz" rows="5" placeholder="Woraus besteht dieser Posten?"></textarea>
+        <button onclick="fixkostenDetailSpeichern()">Zusammensetzung speichern</button>
+    </div>
+    <div class="card"><h2>Übersicht der Zusammensetzungen</h2><ul id="detailsListe"></ul></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
